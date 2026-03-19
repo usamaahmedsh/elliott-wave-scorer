@@ -187,22 +187,3 @@ print(sys.executable)
 
 4. Run the data-download and Spark cells, then the processing cells. If any cell fails, inspect the traceback and fix missing packages or environment settings.
 
-## Where to edit if you customize
-
-- `role_arn`, `bucket`, and `job_name` are defined in the notebook before launching SageMaker steps. Replace these with your account-specific values.
-- The training hyperparameters and instance types are defined either in the `SKLearn` estimator cell or the `create_training_job` call; edit there to tune resource usage.
-
-## Next steps and suggestions
-
-- Add a repository-level `requirements.txt` with pinned versions you use locally, so reproducing the environment is straightforward.
-- Consider splitting the notebook into smaller scripts for production (e.g., a dedicated data-prep script, a training script, and a deployment script).
-- Add unit tests for `train.py` (small runnable tests using a tiny CSV sample) to verify training logic before launching large SageMaker jobs.
-
----
-
-If you want, I can:
-
-- Add a `requirements.txt` with versions matching the notebook and a `make` or small shell script to create the venv and install packages.
-- Edit `main.ipynb` to replace raw `pip` commands with `%pip` cells and to fix any backslash continuation issues.
-
-Tell me which follow-up you'd like and I will implement it.
